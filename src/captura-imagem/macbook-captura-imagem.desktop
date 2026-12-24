@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Captura de Imagem
+Name[en]=Image Capture
+GenericName=Importar Fotos e Digitalizar
+GenericName[en]=Import Photos and Scan
+Comment=Importe fotos e vídeos de câmeras, iPhone e celulares, e digitalize documentos
+Comment[en]=Import photos and videos from cameras, iPhone and phones, and scan documents
+Exec=macbook-captura-imagem
+Icon=macbook-captura-imagem
+Terminal=false
+Categories=Graphics;Photography;Scanning;Utility;Qt;
+Keywords=captura de imagem;image capture;importar;câmera;camera;iphone;celular;android;mtp;ptp;gphoto2;scanner;digitalizar;scan;sane;dcim;cartão;
+StartupWMClass=macbook-captura-imagem
+StartupNotify=true
