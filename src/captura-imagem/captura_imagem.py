@@ -2527,7 +2527,14 @@ def main():
         con.readyRead.connect(lambda: (con.readAll(), focar()))
     srv.newConnection.connect(nova)
     j.show()
-    return app.exec_()
+    rc = app.exec_()
+    # Um Trabalho que não parou no closeEvent (scanimage, gphoto2 travados): destruir o QThread rodando aborta o
+    # processo ("QThread: Destroyed while thread is still running"). Sai direto, sem a faxina do Python.
+    if any(t.isRunning() for t in j.trabalhos):
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(rc)
+    return rc
 
 
 if __name__ == '__main__':
